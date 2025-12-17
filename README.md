@@ -14,6 +14,10 @@ This application features Email Magic Links and OAuth. You can use this applicat
 
 This app also implements an authorization page for Stytch Connected Apps, which hosts the IdentityProvider component (related guide in Stytch docs is [here](https://stytch.com/docs/guides/connected-apps/cli-app)). If you're just here to learn about Stytch with React, ignore `components/Authorize.js`.
 
+### Saleor Integration
+
+This fork includes an OIDC integration with Saleor using Stytch Connected Apps. See [SALEOR_INTEGRATION.md](./SALEOR_INTEGRATION.md) for a complete setup guide.
+
 ## New! Set up with a Coding Agent
 
 Install the [Stytch MCP Server](https://mcp.stytch.dev) and instruct coding agents to follow the steps in `Agents.md`. 
@@ -84,6 +88,7 @@ This example app showcases a small portion of what you can accomplish with Stytc
 3. Add a Google OAuth button, or replace it with the high converting [Google One Tap UI](https://stytch.com/docs/guides/oauth/sdk#add-google-one-tap-via-the-sdk).
 4. Secure your app further by building MFA authentication using methods like [Passkeys](https://stytch.com/docs/guides/passkeys/overview).
 5. Use [Stytch Sessions](https://stytch.com/docs/guides/sessions/using-sessions) to secure your backend.
+6. Integrate with e-commerce platforms like Saleor using OIDC - see [SALEOR_INTEGRATION.md](./SALEOR_INTEGRATION.md).
 
 ## Get help and join the community
 

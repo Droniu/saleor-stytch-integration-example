@@ -1,6 +1,7 @@
 import { useStytch, useStytchSession, useStytchUser } from "@stytch/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
+import { useNavigate } from "react-router-dom";
 
 /*
 The Profile component is shown to a user that is logged in.
@@ -11,6 +12,7 @@ This component also includes a log out button which is accomplished by making a 
 */
 const Profile = (): ReactElement => {
   const stytch = useStytch();
+  const navigate = useNavigate();
   // Get the Stytch User object if available
   const { user } = useStytchUser();
   // Get the Stytch Session object if available
@@ -45,14 +47,18 @@ const Profile = (): ReactElement => {
         <span className="code">stytch_session</span> and{" "}
         <span className="code">stytch_session_jwt</span> respectively.
       </p>
-      <button className="primary" onClick={callApi}>
-        Call Protected API
-      </button>
+      <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+        <button className="primary" onClick={callApi}>
+          Call Protected API
+        </button>
+        <button className="primary" onClick={() => navigate("/saleor-test")}>
+          Test Saleor Integration
+        </button>
+        <button className="secondary" onClick={() => stytch.session.revoke()}>
+          Log out
+        </button>
+      </div>
       {apiMessage && <p className="success">{apiMessage}</p>}
-      {/* Revoking the session results in the session being revoked and cleared from browser storage. The user will return to Login */}
-      <button className="primary" onClick={() => stytch.session.revoke()}>
-        Log out
-      </button>
     </div>
   );
 };

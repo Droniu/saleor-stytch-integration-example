@@ -20,13 +20,21 @@ This is a Stytch authentication example application built with React + TypeScrip
 - **Authentication**: Stytch SDK for React with pre-built UI components
 
 ### Key Components
+
+**Original Components:**
 - `src/App.tsx` - Main router with conditional rendering based on user state
-- `src/components/Login.tsx` - Handles authentication flow
-- `src/components/Profile.tsx` - User profile display for authenticated users
+- `src/components/Login.tsx` - Handles authentication flow (extended with OIDC button)
+- `src/components/Profile.tsx` - User profile display for authenticated users (extended with Saleor link)
 - `src/components/Authorize.tsx` - Connected Apps authorization component
 - `src/components/TokenAuthenticator.tsx` - Token-based authentication logic
-- `server/server.ts` - Express API server with Stytch token validation
+- `server/server.ts` - Express API server with Stytch token validation (extended with OIDC token exchange)
 - `server/middleware/authorizeToken.ts` - Authentication middleware
+
+**Saleor Integration Extensions:**
+- `src/oidc/pkce.ts` - PKCE flow implementation for OIDC
+- `src/oidc/storage.ts` - Token storage utilities
+- `src/components/OidcCallback.tsx` - OAuth callback handler
+- `src/components/SaleorTest.tsx` - Saleor integration test page
 
 ### Environment Configuration
 - Frontend uses `VITE_STYTCH_PUBLIC_TOKEN` for Stytch configuration
@@ -36,7 +44,22 @@ This is a Stytch authentication example application built with React + TypeScrip
 ### Stytch Configuration Requirements
 - SDK must be enabled in Stytch Dashboard
 - Authorized environment: `http://localhost:3000`
-- Redirect URLs: `http://localhost:3000/authenticate` for LOGIN and SIGNUP
+- Redirect URLs:
+  - `http://localhost:3000/authenticate` for LOGIN and SIGNUP
+  - `http://localhost:3000/oidc/callback` for OIDC (Connected Apps)
+
+### Saleor Integration
+
+This fork includes OIDC integration with Saleor e-commerce platform. See [SALEOR_INTEGRATION.md](./SALEOR_INTEGRATION.md) for:
+- Complete setup instructions for Stytch Connected Apps
+- Saleor OIDC plugin configuration
+- Environment variables required
+- Troubleshooting guide
+
+**Key flows:**
+1. User authenticates with Stytch (magic link/OAuth)
+2. User initiates OIDC flow to get access token
+3. Access token used to authenticate with Saleor GraphQL API
 
 ## Agent-Driven Setup
 
